@@ -1,0 +1,107 @@
+.intro {
+  margin-bottom: 24rpx;
+}
+
+.intro .sub {
+  display: block;
+  margin-top: 10rpx;
+}
+
+.module-card {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18rpx;
+}
+
+.module-dot {
+  width: 18rpx;
+  height: 96rpx;
+  border-radius: 999rpx;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+}
+
+.module-body {
+  flex: 1;
+}
+
+.count-tag {
+  font-size: 22rpx;
+  color: #A87C36;
+  background: #F7ECD6;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-weight: 700;
+}
+
+.wrong-tag {
+  display: inline-block;
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: #C8765D;
+  background: #FCEEE7;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+}
+
+.crumb {
+  margin: 10rpx 0 20rpx;
+}
+
+.back-link {
+  font-size: 26rpx;
+  color: #A87C36;
+  font-weight: 700;
+}
+
+.topic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin: 18rpx 0 24rpx;
+}
+
+.topic-chip {
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid #E8D3A8;
+  font-size: 23rpx;
+  color: #6B5A45;
+  background: #FFF9ED;
+}
+
+.topic-on {
+  border-color: #D7A64D;
+  background: #FFF0CE;
+  color: #A87C36;
+  font-weight: 700;
+}
+
+.progress-bar {
+  height: 14rpx;
+  border-radius: 999rpx;
+  background: #F7ECD6;
+  margin: 16rpx 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #D7A64D;
+}
+
+.summary-row {
+  margin-top: 14rpx;
+  font-size: 28rpx;
+  color: #4A3B2C;
+}
+
+.summary-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 28rpx;
+}
+
+.summary-actions button {
+  flex: 1;
+}

@@ -1,0 +1,34 @@
+.profile { display: flex; align-items: center; gap: 20rpx; background: linear-gradient(135deg, #FFF8E6, #F7E7C4); }
+.avatar { width: 112rpx; height: 112rpx; border-radius: 50%; border: 4rpx solid #E8C88C; flex-shrink: 0; }
+.profile-body { flex: 1; }
+.rank-badge { font-size: 21rpx; font-weight: 700; color: #8B6224; background: #F7ECD6; padding: 6rpx 16rpx; border-radius: 999rpx; }
+.rank-bar { height: 12rpx; border-radius: 999rpx; background: #EFE2C6; margin: 12rpx 0 8rpx; overflow: hidden; }
+.rank-fill { height: 100%; background: linear-gradient(90deg, #F2D38C, #D7A64D); }
+
+.stat-grid { display: flex; flex-wrap: wrap; gap: 14rpx; margin-top: 22rpx; }
+.stat { width: calc((100% - 28rpx) / 3); padding: 20rpx 12rpx; text-align: center; }
+.stat-num { display: block; font-size: 38rpx; font-weight: 800; color: #A87C36; }
+.section { margin-top: 22rpx; }
+.point-list { display: flex; flex-wrap: wrap; gap: 10rpx; margin-top: 14rpx; }
+.point { font-size: 22rpx; color: #5D9A74; background: #EDF7EE; border: 2rpx solid #C5E2CC; padding: 6rpx 16rpx; border-radius: 999rpx; }
+
+.ach-list { margin-top: 14rpx; }
+.ach { display: flex; align-items: center; gap: 14rpx; padding: 14rpx 0; border-bottom: 2rpx solid #EFE4CE; opacity: 0.55; }
+.ach-on { opacity: 1; }
+.ach-icon { font-size: 34rpx; color: #D7A64D; width: 44rpx; text-align: center; }
+.ach-body { flex: 1; display: flex; flex-direction: column; }
+.ach-name { font-size: 25rpx; font-weight: 700; }
+.ach-coin { font-size: 22rpx; color: #A87C36; font-weight: 700; }
+
+.switch-box { display: flex; align-items: center; justify-content: space-between; padding: 18rpx 0; border-top: 2rpx solid #EFE4CE; }
+.switch-title { display: block; font-size: 26rpx; font-weight: 600; }
+.toggle { width: 76rpx; height: 44rpx; border-radius: 999rpx; background: #E4D8BE; padding: 4rpx; flex-shrink: 0; }
+.toggle-on { background: #D7A64D; }
+.knob { width: 36rpx; height: 36rpx; border-radius: 50%; background: #FFFDF7; transition: transform 0.2s; }
+.toggle-on .knob { transform: translateX(32rpx); }
+.diff-label { margin-top: 20rpx; font-size: 26rpx; font-weight: 600; }
+.diff-row { display: flex; gap: 12rpx; margin-top: 12rpx; }
+.diff { flex: 1; text-align: center; padding: 14rpx 0; border-radius: 18rpx; border: 2rpx solid #E8D3A8; background: #FFF9ED; font-size: 25rpx; }
+.diff-on { background: #FFF0CE; border-color: #D7A64D; color: #9C7130; font-weight: 700; }
+.share-btn, .reset-btn { margin-top: 22rpx; font-size: 25rpx; }
+.reset-btn { margin-bottom: 30rpx; }

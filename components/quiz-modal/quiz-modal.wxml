@@ -1,0 +1,47 @@
+<view class="mask" wx:if="{{visible}}" catchtap="noop">
+  <view class="modal" catchtap="noop">
+    <view class="modal-head">
+      <text class="modal-kicker">{{title}}</text>
+      <text class="modal-meta">{{question.tp}} · {{question.sub}}</text>
+    </view>
+
+    <view class="stem-row">
+      <text class="stem">{{question.s}}</text>
+    </view>
+
+    <view class="audio-bar {{audioMissing ? 'audio-off' : ''}}" bindtap="playAudio">
+      <view class="audio-icon">♪</view>
+      <text class="audio-text">{{audioMissing ? '本题看文字作答' : (audioPlaying ? '正在朗读英语…' : '点击听英语音频朗读')}}</text>
+      <text class="audio-hint" wx:if="{{!audioMissing}}">离线朗读</text>
+    </view>
+
+    <view class="options">
+      <view
+        wx:for="{{question.o}}"
+        wx:key="index"
+        class="opt {{selected === index ? 'opt-selected' : ''}} {{submitted && index === question.k ? 'opt-right' : ''}} {{submitted && selected === index && index !== question.k ? 'opt-wrong' : ''}}"
+        data-index="{{index}}"
+        bindtap="onSelect"
+      >
+        <text class="opt-letter">{{letters[index]}}</text>
+        <text class="opt-text">{{item}}</text>
+        <text class="opt-mark" wx:if="{{submitted && index === question.k}}">✓</text>
+        <text class="opt-mark" wx:elif="{{submitted && selected === index}}">✕</text>
+      </view>
+    </view>
+
+    <view class="feedback {{isCorrect ? 'fb-ok' : 'fb-no'}}" wx:if="{{submitted}}">
+      <view class="fb-title">{{isCorrect ? '答对啦！技能生效 +' + gainText : '答错了，技能失效'}}</view>
+      <view class="fb-explain">{{question.e}}</view>
+      <view class="fb-detail" wx:if="{{studyMode}}">
+        <text class="fb-detail-label">考点精讲</text>
+        <text>{{question.d}}</text>
+      </view>
+      <view class="fb-tip" wx:elif="{{!studyMode}}">可在「我的」开启学习模式查看详细解析</view>
+    </view>
+
+    <button class="submit-btn {{submitted ? 'btn-next' : ''}} {{!submitted && selected < 0 ? 'btn-off' : ''}}" bindtap="onSubmit">
+      {{submitted ? '继续闯关 →' : '提交答案'}}
+    </button>
+  </view>
+</view>

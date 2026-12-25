@@ -1,0 +1,65 @@
+<view class="page-wrap" wx:if="{{result}}">
+  <view class="card banner {{result.win ? 'win' : 'try'}}">
+    <view class="banner-icon">{{result.win ? '★' : '✿'}}</view>
+    <view class="title-lg">{{modeLabel}}</view>
+    <view class="winner">{{winnerText}}</view>
+    <view class="score-row">
+      <text class="score-num">{{result.score}}</text>
+      <text class="score-label">本局英语得分</text>
+    </view>
+  </view>
+
+  <view class="stat-grid">
+    <view class="card stat"><text class="num">{{result.correct}}/{{result.total}}</text><text class="sub">答对题数</text></view>
+    <view class="card stat"><text class="num">{{result.accuracy}}%</text><text class="sub">答题正确率</text></view>
+    <view class="card stat"><text class="num">+{{result.coins}}</text><text class="sub">获得星币</text></view>
+    <view class="card stat"><text class="num">{{roleName}}</text><text class="sub">本局身份</text></view>
+  </view>
+
+  <view class="card section" wx:if="{{result.rank}}">
+    <text class="title-md">当前段位：{{result.rank.name}}</text>
+    <text class="sub">{{result.rank.desc}}</text>
+  </view>
+
+  <view class="card section" wx:if="{{result.newAchievements && result.newAchievements.length > 0}}">
+    <text class="title-md">新解锁成就</text>
+    <view class="ach-line" wx:for="{{result.newAchievements}}" wx:key="id">★ {{item.name}} · +{{item.coin}} 星币</view>
+  </view>
+
+  <view class="card section" wx:if="{{seats.length > 0}}">
+    <text class="title-md">推理复盘 · 全员身份</text>
+    <view class="seat-grid">
+      <view class="seat {{!item.alive ? 'seat-dead' : ''}}" wx:for="{{seats}}" wx:key="no">
+        <image class="seat-avatar" src="{{item.faceImg}}" />
+        <text class="seat-no">{{item.no}}号 {{item.name}}</text>
+        <text class="seat-role">{{item.roleName}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card section" wx:if="{{wrongList.length > 0}}">
+    <text class="title-md">本局错题汇总（{{wrongList.length}} 道）</text>
+    <view class="wrong" wx:for="{{wrongList}}" wx:key="id">
+      <text class="wrong-stem">{{item.stem}}</text>
+      <text class="wrong-explain">解析：{{item.explain}}</text>
+      <text class="wrong-detail" wx:if="{{item.detail}}">{{item.detail}}</text>
+    </view>
+    <button class="btn-ghost" bindtap="onGoWrongbook">去错题本复盘</button>
+  </view>
+
+  <view class="card section" wx:if="{{points.length > 0}}">
+    <text class="title-md">知识点提示</text>
+    <text class="sub">这些考点再巩固一下，下次就能稳稳发动技能：</text>
+    <view class="point-list">
+      <text class="point" wx:for="{{points}}" wx:key="index">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="empty-box card" wx:elif="{{wrongList.length === 0}}">
+    <view class="empty-icon">✿</view>
+    <text class="title-md">本局零错题，太棒啦！</text>
+  </view>
+
+  <button class="btn-primary again" bindtap="onAgain">再来一局</button>
+  <button class="btn-ghost share" open-type="share">分享给好友，邀他进狼村从新开局</button>
+</view>

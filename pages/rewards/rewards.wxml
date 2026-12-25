@@ -1,0 +1,53 @@
+<view class="page-wrap">
+  <view class="card coin-hero">
+    <view class="coin-badge">✦</view>
+    <view>
+      <view class="coin-num">{{coins}}</view>
+      <text class="sub">星币 · 当前段位 {{rankName}}</text>
+    </view>
+    <text class="coin-note">答对英语题得星币</text>
+  </view>
+
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="id"
+      class="tab {{activeTab === item.id ? 'tab-on' : ''}}"
+      data-tab="{{item.id}}"
+      bindtap="onSelectTab"
+    >{{item.name}}</view>
+  </view>
+
+  <view class="card item" wx:for="{{items}}" wx:key="id">
+    <image class="preview" wx:if="{{item.img}}" src="{{item.img}}" mode="aspectFill" />
+    <view class="card-frame" wx:elif="{{item.id === 'sage'}}">青草</view>
+    <view class="card-frame frame-star" wx:elif="{{item.id === 'starlight'}}">星光</view>
+    <view class="card-frame frame-gold" wx:elif="{{item.id === 'golden'}}">麦穗</view>
+    <view class="card-frame" wx:else>经典</view>
+    <view class="item-body">
+      <view class="between">
+        <text class="title-md">{{item.name}}</text>
+        <text class="price">{{item.owned ? (item.equipped ? '使用中' : '已拥有') : '✦ ' + item.price}}</text>
+      </view>
+      <text class="sub">{{item.desc}}</text>
+      <button
+        class="btn-ghost action"
+        wx:if="{{item.equipped}}"
+        disabled
+      >已装扮</button>
+      <button
+        class="btn-ghost action"
+        wx:elif="{{item.owned}}"
+        data-id="{{item.id}}"
+        bindtap="onEquip"
+      >装扮</button>
+      <button
+        class="btn-primary action"
+        wx:elif="{{item.canBuy}}"
+        data-id="{{item.id}}"
+        bindtap="onBuy"
+      >星币解锁</button>
+      <button class="btn-primary action btn-disabled" wx:else disabled>星币不足</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,31 @@
+.intro { margin-bottom: 22rpx; }
+.wrong-count {
+  font-size: 24rpx; font-weight: 700; color: #9C7130;
+  background: #F7ECD6; border: 2rpx solid #E8D3A8;
+  padding: 8rpx 18rpx; border-radius: 999rpx;
+}
+.review-btn { margin-top: 22rpx; }
+.item { margin-bottom: 16rpx; padding: 22rpx 24rpx; }
+.item-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10rpx; }
+.mod-tag {
+  font-size: 20rpx; font-weight: 700; color: #8B6A32;
+  background: #F7ECD6; padding: 4rpx 14rpx; border-radius: 999rpx;
+}
+.item-topic { font-size: 23rpx; font-weight: 700; color: #4A3B2C; }
+.times-tag { font-size: 20rpx; color: #C8765D; }
+.arrow { font-size: 22rpx; color: #A87C36; flex-shrink: 0; }
+.stem { margin-top: 12rpx; font-size: 27rpx; color: #4A3B2C; line-height: 1.5; }
+.item-actions { margin-top: 16rpx; }
+.explain-box {
+  padding: 18rpx; border-radius: 18rpx;
+  background: #FBF4E4; border: 2rpx dashed #E4CDA0;
+}
+.explain-title { display: block; font-size: 21rpx; font-weight: 700; color: #A87C36; margin-bottom: 6rpx; }
+.explain-text { display: block; font-size: 24rpx; color: #4A3B2C; }
+.explain-detail { display: block; margin-top: 8rpx; font-size: 22rpx; color: #8C7B67; }
+.action-row { display: flex; gap: 12rpx; margin-top: 14rpx; }
+.small { font-size: 22rpx; padding: 12rpx 20rpx; }
+.clear-btn { margin: 12rpx 0 32rpx; font-size: 24rpx; }
+.summary { margin-top: 20rpx; }
+.summary-row { margin-top: 14rpx; font-size: 27rpx; }
+.summary button { margin-top: 24rpx; }

@@ -1,0 +1,67 @@
+<quiz-modal
+  visible="{{modalVisible}}"
+  question="{{currentQuestion}}"
+  title="专项复习 · 每轮 10 题"
+  studyMode="{{studyMode}}"
+  bindsubmit="onQuizSubmit"
+  bindclose="onQuizClose"
+/>
+
+<view class="page-wrap">
+  <view class="card intro">
+    <view class="title-lg">按板块自由刷题</view>
+    <text class="sub">贴合天津小升初人教精通版 3–6 年级核心考点；题目自动轮换，优先出没做过的题。</text>
+  </view>
+
+  <view wx:if="{{!activeModule}}">
+    <view class="module-card card" wx:for="{{modules}}" wx:key="id" data-id="{{item.id}}" bindtap="onSelectModule">
+      <view class="module-dot" style="background: {{item.color}};"></view>
+      <view class="module-body">
+        <view class="between">
+          <text class="title-md">{{item.name}}</text>
+          <text class="count-tag">{{item.count}} 题</text>
+        </view>
+        <text class="sub">{{item.desc}}</text>
+        <text class="wrong-tag" wx:if="{{item.wrongCount > 0}}">错题 {{item.wrongCount}} 道</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view class="between crumb">
+      <text class="back-link" bindtap="onBackModules">← 返回四大板块</text>
+      <text class="sub">{{selectedTopic || '全部考点'}}</text>
+    </view>
+
+    <view class="card topic-card">
+      <text class="title-md">挑一个考点（可不选，随机刷）</text>
+      <view class="topic-list">
+        <view
+          wx:for="{{topics}}"
+          wx:key="name"
+          class="topic-chip {{selectedTopic === item.name ? 'topic-on' : ''}}"
+          data-topic="{{item.name}}"
+          bindtap="onSelectTopic"
+        >{{item.name}} · {{item.count}}</view>
+      </view>
+      <button class="btn-primary" bindtap="onStartPractice">开始本轮练习（10 题）</button>
+    </view>
+
+    <view class="card" wx:if="{{session && !summary}}">
+      <text class="title-md">本轮进度</text>
+      <view class="progress-bar"><view class="progress-fill" style="width: {{session.index * 100 / session.total}}%;"></view></view>
+      <text class="sub">已完成 {{session.index}} / {{session.total}} 题 · 答对 {{session.correct}} 题 · 星币 +{{session.coins}}</text>
+    </view>
+
+    <view class="card summary" wx:if="{{summary}}">
+      <view class="title-lg">本轮完成！</view>
+      <view class="summary-row">答对 {{summary.correct}} / {{summary.total}} 题 · 正确率 {{summary.correct * 100 / summary.total}}%</view>
+      <view class="summary-row">获得星币 +{{summary.coins}}</view>
+      <view class="summary-row" wx:if="{{summary.newAchievements.length > 0}}">解锁成就：{{summary.newAchievements}}</view>
+      <view class="summary-actions">
+        <button class="btn-ghost" bindtap="onBackModules">返回板块</button>
+        <button class="btn-primary" bindtap="onAgain">再来一轮</button>
+      </view>
+    </view>
+  </view>
+</view>

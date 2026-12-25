@@ -1,0 +1,123 @@
+/* 单词狼村 · 暖米羊皮纸护眼配色（参考图定版） */
+page {
+  min-height: 100%;
+  background: #F5F1E8;
+  color: #4A3B2C;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.55;
+  --bg: #F5F1E8;
+  --surface: #FFFBF2;
+  --surface-2: #F7ECD6;
+  --parchment: #FFF8E9;
+  --ink: #4A3B2C;
+  --muted: #8C7B67;
+  --gold: #D7A64D;
+  --gold-soft: #F0D69B;
+  --gold-line: #E8D3A8;
+  --sage: #8CBF9B;
+  --sage-dark: #5D9A74;
+  --coral: #E29176;
+  --blue: #8FB8D8;
+  --purple: #B9A7D6;
+  --night-bg: #3D4B64;
+  --night-card: #4A5973;
+  --border: #E8DCC3;
+}
+
+view, text, button, input {
+  box-sizing: border-box;
+}
+
+button {
+  border-radius: 24rpx;
+  font-size: 28rpx;
+  padding: 0;
+  margin: 0;
+  line-height: 1.4;
+  background: transparent;
+  color: var(--ink);
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+button::after { border: none; }
+button:active, .pressable:active { transform: scale(0.97); }
+
+.page-wrap {
+  padding: 24rpx 28rpx 56rpx;
+  animation: fadeIn 0.35s ease both;
+}
+
+.card {
+  background: var(--surface);
+  border: 2rpx solid var(--gold-line);
+  border-radius: 32rpx;
+  padding: 28rpx;
+  box-shadow: 0 10rpx 28rpx rgba(140, 112, 66, 0.08), inset 0 2rpx 0 rgba(255, 255, 255, 0.7);
+}
+
+.row { display: flex; align-items: center; }
+.between { display: flex; align-items: center; justify-content: space-between; }
+.center { display: flex; align-items: center; justify-content: center; }
+
+.title-lg { font-size: 42rpx; font-weight: 700; color: var(--ink); }
+.title-md { font-size: 32rpx; font-weight: 700; color: var(--ink); }
+.sub { font-size: 24rpx; color: var(--muted); }
+.label { display: block; margin: 22rpx 0 12rpx; }
+
+.tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: #A87C36;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #F2D38C 0%, #E2B45D 100%);
+  color: #5A4018;
+  font-weight: 700;
+  padding: 22rpx 32rpx;
+  border-radius: 999rpx;
+  text-align: center;
+  border: 2rpx solid #D9A94F;
+  box-shadow: 0 6rpx 16rpx rgba(205, 159, 78, 0.24), inset 0 2rpx 0 rgba(255, 255, 255, 0.55);
+}
+.btn-primary.btn-disabled { background: #E6DDC8; color: #A89B86; border-color: #DCD1B9; box-shadow: none; }
+
+.btn-ghost {
+  background: #FFFBF2;
+  color: #8B6A32;
+  border: 2rpx solid var(--gold-line);
+  font-weight: 600;
+  padding: 18rpx 28rpx;
+  border-radius: 999rpx;
+  text-align: center;
+}
+
+.divider { height: 2rpx; background: var(--border); margin: 24rpx 0; }
+
+.empty-box { padding: 64rpx 32rpx; text-align: center; color: var(--muted); }
+.empty-icon { font-size: 64rpx; margin-bottom: 16rpx; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+.anim-float { animation: gentleFloat 4.5s ease-in-out infinite; }
+.anim-breathe { animation: breathe 3.8s ease-in-out infinite; }
+.anim-twinkle { animation: twinkle 2.8s ease-in-out infinite; }

@@ -1,0 +1,291 @@
+<quiz-modal
+  visible="{{modalVisible}}"
+  question="{{modalQuestion}}"
+  title="{{modalTitle}}"
+  studyMode="{{studyMode}}"
+  gainText="{{modalGainText}}"
+  bindsubmit="onQuizSubmit"
+  bindclose="onQuizClose"
+/>
+
+<!-- ==================== 狼村大厅 ==================== -->
+<view class="page-wrap" wx:if="{{view === 'lobby'}}">
+  <view class="hero card">
+    <image class="hero-img" src="{{sceneImg}}" mode="aspectFill" />
+    <view class="hero-overlay">
+      <view class="hero-badge">离线可玩 · 单机 AI</view>
+      <view class="hero-title">单词狼村</view>
+      <view class="hero-sub">小升初英语闯关 · 天津人教精通版</view>
+      <view class="hero-sub">狼村昼夜推理 · 答对英语题才能发动身份技能</view>
+    </view>
+    <view class="hero-stats">
+      <text class="hero-chip">✦ 星币 {{coins}}</text>
+      <text class="hero-chip">段位 {{rankName}}</text>
+      <text class="hero-chip">已练 {{stats.totalAnswered}} 题</text>
+      <button class="hero-share" open-type="share">分享邀请</button>
+    </view>
+  </view>
+
+  <view class="invite-tip" wx:if="{{inviteBanner}}">好友邀请你进入狼村 · 本局将从新开始</view>
+
+  <view class="card section">
+    <view class="between">
+      <text class="title-md">① 选择你的身份</text>
+      <text class="sub">2 狼人 + 预言家 + 女巫 + 猎人 + 守卫 + 3 平民</text>
+    </view>
+    <view class="role-grid">
+      <view
+        wx:for="{{roles}}"
+        wx:key="id"
+        class="role-item {{item.selected ? 'role-on' : ''}}"
+        data-role="{{item.id}}"
+        bindtap="onSelectRole"
+      >
+        <image class="role-avatar" src="/assets/avatars/role-{{item.id}}.png" />
+        <text class="role-name">{{item.name}}</text>
+        <text class="role-en">{{item.en}}</text>
+      </view>
+    </view>
+    <view class="role-detail" wx:for="{{roles}}" wx:key="id" wx:if="{{item.id === playerRole}}">
+      <text class="role-detail-title">{{item.name}} · 技能说明</text>
+      <view class="role-line">{{item.skill}}</view>
+      <view class="role-rule">题型绑定：{{item.questionRule}}</view>
+    </view>
+  </view>
+
+  <view class="card section">
+    <text class="title-md">② 选择玩法</text>
+    <view class="mode-tabs">
+      <view class="mode-tab {{mode === 'free' ? 'tab-on' : ''}}" data-mode="free" bindtap="onSelectMode">自由对局</view>
+      <view class="mode-tab {{mode === 'unit' ? 'tab-on' : ''}}" data-mode="unit" bindtap="onSelectMode">单元闯关</view>
+      <view class="mode-tab {{mode === 'exam' ? 'tab-on' : ''}}" data-mode="exam" bindtap="onSelectMode">模拟小测</view>
+    </view>
+
+    <view class="unit-list" wx:if="{{mode === 'unit'}}">
+      <view
+        wx:for="{{units}}"
+        wx:key="id"
+        wx:if="{{item.id !== 'free' && item.id !== 'exam'}}"
+        class="unit-item {{selectedUnit === item.id ? 'unit-on' : ''}} {{item.locked ? 'unit-lock' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelectUnit"
+      >
+        <view class="unit-left">
+          <text class="unit-name">{{item.name}}</text>
+          <text class="unit-desc">{{item.desc}}</text>
+        </view>
+        <text class="unit-status">{{item.locked ? '未解锁' : item.cleared ? '已通关' : '可挑战'}}</text>
+      </view>
+    </view>
+
+    <view class="mode-note" wx:if="{{mode === 'exam'}}">终极猎狼局：20 道小升初综合题，覆盖单词、语法、句型、情景对话，交卷出分。</view>
+
+    <view class="sub label">难度切换</view>
+    <view class="diff-row">
+      <view
+        wx:for="{{difficulties}}"
+        wx:key="id"
+        class="diff-item {{difficulty === item.id ? 'diff-on' : ''}}"
+        data-level="{{item.id}}"
+        bindtap="onSelectDifficulty"
+      >
+        <text class="diff-name">{{item.name}}</text>
+        <text class="diff-desc">{{item.desc}}</text>
+      </view>
+    </view>
+
+    <view class="switch-row">
+      <view class="switch-box" bindtap="onToggleStudy">
+        <view>
+          <text class="switch-title">学习模式</text>
+          <text class="switch-desc">开启后显示详细考点精讲</text>
+        </view>
+        <view class="toggle {{studyMode ? 'toggle-on' : ''}}"><view class="knob"></view></view>
+      </view>
+      <view class="switch-box" bindtap="onToggleAudio">
+        <view>
+          <text class="switch-title">英语音频朗读</text>
+          <text class="switch-desc">内置离线朗读，无网也能听</text>
+        </view>
+        <view class="toggle {{audioOn ? 'toggle-on' : ''}}"><view class="knob"></view></view>
+      </view>
+    </view>
+
+    <button class="btn-primary start-btn" bindtap="onStart">
+      {{mode === 'exam' ? '开始终极猎狼局（模拟小测）' : '进入狼村，开始闯关'}}
+    </button>
+  </view>
+</view>
+
+<!-- ==================== 对局界面 ==================== -->
+<view class="game-page {{g.phase === 'night' || g.phase === 'hunter_check' ? 'night-theme' : 'day-theme'}}" wx:elif="{{view === 'game' && g}}">
+  <view class="game-head">
+    <view>
+      <text class="game-day">第 {{g.day}} 天</text>
+      <text class="game-phase">{{g.phase === 'night' || g.phase === 'hunter_check' ? '天黑请闭眼' : '天亮了'}}</text>
+    </view>
+    <view class="head-right">
+      <text class="head-score">答对 {{g.correctQuestions}}/{{g.totalQuestions}} · 星币 {{g.coins}}</text>
+      <button class="head-share" open-type="share">分享</button>
+      <text class="quit-link" bindtap="onQuitToLobby">退出</text>
+    </view>
+  </view>
+
+  <image class="scene-banner" src="{{g.phase === 'night' || g.phase === 'hunter_check' ? '/assets/img/village-night.jpg' : '/assets/img/village-day.jpg'}}" mode="aspectFill" />
+
+  <!-- 夜间行动 -->
+  <view class="game-body" wx:if="{{g.phase === 'night'}}">
+    <view class="moon-wrap"><view class="moon"></view></view>
+    <view class="night-card">
+      <view class="between">
+        <text class="night-kicker">夜间行动 {{stepIndexText}}</text>
+        <text class="night-role">你的身份：{{g.playerRoleName}}</text>
+      </view>
+      <view class="night-title">{{stepTitle}}</view>
+      <view class="night-desc">{{stepDesc}}</view>
+
+      <view wx:if="{{!targetMode && !stepDone}}">
+        <view class="night-wait" wx:if="{{stepMsg}}">{{stepMsg}}</view>
+        <button class="btn-primary" wx:if="{{!stepMsg}}" bindtap="revealAiStep">开始本步行动</button>
+      </view>
+
+      <view wx:if="{{stepDone}}">
+        <view class="skill-result {{stepCorrect ? 'skill-ok' : 'skill-fail'}}">{{stepMsg}}</view>
+        <button class="btn-primary" bindtap="onNextStep">继续夜间行动</button>
+      </view>
+
+      <view wx:if="{{targetMode}}">
+        <view class="target-title">{{targetTitle}} · 请选择目标</view>
+        <view class="seat-grid">
+          <view
+            wx:for="{{g.seats}}"
+            wx:key="no"
+            class="seat {{!item.alive ? 'seat-dead' : ''}} {{selectedTarget === item.no ? 'seat-picked' : ''}}"
+            data-no="{{item.no}}"
+            bindtap="onPickTarget"
+          >
+            <image class="seat-avatar" src="{{item.faceImg}}" />
+            <text class="seat-no">{{item.no}}号</text>
+            <text class="seat-name">{{item.name}}</text>
+            <text class="seat-state" wx:if="{{!item.alive}}">已出局</text>
+          </view>
+        </view>
+        <button class="btn-primary" bindtap="onConfirmTarget">确认目标</button>
+      </view>
+    </view>
+
+    <view class="seat-grid compact">
+      <view wx:for="{{g.seats}}" wx:key="no" class="seat {{!item.alive ? 'seat-dead' : ''}}">
+        <image class="seat-avatar" src="{{item.faceImg}}" />
+        <text class="seat-no">{{item.no}}号</text>
+        <text class="seat-name">{{item.name}}</text>
+        <text class="seat-state" wx:if="{{!item.alive}}">已出局</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 猎人开枪 -->
+  <view class="game-body" wx:elif="{{g.phase === 'hunter_check'}}">
+    <view class="night-card">
+      <view class="night-kicker">猎人技能</view>
+      <view class="night-title">{{hunterText}}</view>
+      <view class="night-desc" wx:if="{{hunterAction === 'player_quiz'}}">你是猎人！答对情景对话题才能开枪带走一人。</view>
+      <button class="btn-primary" wx:if="{{hunterAction === 'player_quiz'}}" bindtap="onHunterAction">答情景对话题，尝试开枪</button>
+      <button class="btn-primary" wx:elif="{{hunterAction === 'ai_shoot'}}" bindtap="onHunterAction">查看猎人开枪结果</button>
+      <button class="btn-ghost" wx:else bindtap="onHunterAction">猎人未开枪，继续</button>
+    </view>
+  </view>
+
+  <!-- 白天发言与投票 -->
+  <view class="game-body" wx:else>
+    <view class="card day-result">
+      <text class="day-kicker">昨夜结果</text>
+      <text class="day-text">{{g.nightResultText}}</text>
+    </view>
+
+    <view class="card section">
+      <view class="between">
+        <text class="title-md">{{g.phase === 'vote' ? '投票放逐 · 选择一人' : '标记怀疑对象'}}</text>
+        <text class="sub" wx:if="{{g.phase === 'vote'}}">你的投票权重：{{g.voteWeight}} 票</text>
+      </view>
+      <view class="seat-grid">
+        <view
+          wx:for="{{g.seats}}"
+          wx:key="no"
+          class="seat {{!item.alive ? 'seat-dead' : ''}} {{suspectNo === item.no && g.phase === 'day' ? 'seat-suspect' : ''}} {{voteTarget === item.no && g.phase === 'vote' ? 'seat-picked' : ''}}"
+          data-no="{{item.no}}"
+          bindtap="onMarkSuspect"
+        >
+          <image class="seat-avatar" src="{{item.faceImg}}" />
+          <text class="seat-no">{{item.no}}号</text>
+          <text class="seat-name">{{item.name}}</text>
+          <text class="seat-state" wx:if="{{!item.alive}}">已出局</text>
+          <text class="seat-badge" wx:elif="{{suspectNo === item.no && g.phase === 'day'}}">怀疑</text>
+          <text class="seat-badge" wx:elif="{{voteTarget === item.no && g.phase === 'vote'}}">投他</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card section">
+      <text class="title-md">白天英文发言</text>
+      <view class="speech-list">
+        <view wx:for="{{g.speeches}}" wx:key="index" class="speech {{item.isPlayer ? 'speech-me' : ''}}">
+          <view class="speech-head">
+            <text class="speech-who">{{item.no}}号 {{item.name}}</text>
+            <text class="speech-tag">{{item.isPlayer ? '我的发言' : 'AI 发言'}}</text>
+          </view>
+          <text class="speech-en">{{item.text}}</text>
+          <text class="speech-cn">{{item.cn}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card section" wx:if="{{g.phase === 'day'}}">
+      <text class="title-md">用简单英文说一句（选一句即可）</text>
+      <view class="tpl-list">
+        <view
+          wx:for="{{speechTemplates}}"
+          wx:key="index"
+          class="tpl {{speechIdx === index ? 'tpl-on' : ''}}"
+          data-idx="{{index}}"
+          bindtap="onSelectSpeech"
+        >{{item}}</view>
+      </view>
+      <button class="btn-primary" bindtap="onSpeakAndVote">发表英文发言，进入投票</button>
+    </view>
+
+    <view class="card section" wx:if="{{g.phase === 'vote'}}">
+      <text class="title-md">投票放逐</text>
+      <text class="sub">点击上方玩家卡片选择放逐对象，你的投票权重 {{g.voteWeight}} 票。</text>
+      <button class="btn-primary" bindtap="onConfirmVote">确认投票</button>
+    </view>
+
+    <view class="card section" wx:if="{{g.phase === 'vote_result' && g.tally}}">
+      <text class="title-md">本轮投票结果</text>
+      <view class="tally-row" wx:for="{{g.tally}}" wx:key="index">
+        <text>{{index}}号得 {{item}} 票</text>
+      </view>
+      <button class="btn-primary" bindtap="onAfterVote">进入第 {{g.day + 1}} 天</button>
+    </view>
+  </view>
+
+  <view class="log-box">
+    <text class="log-toggle" bindtap="onToggleLogs">{{showLogs ? '收起对局记录' : '查看对局记录'}}</text>
+    <view wx:if="{{showLogs}}" class="log-list">
+      <view wx:for="{{g.logs}}" wx:key="index" class="log-item">第{{item.day}}天 · {{item.text}}</view>
+    </view>
+  </view>
+</view>
+
+<!-- ==================== 模拟小测 ==================== -->
+<view class="page-wrap" wx:elif="{{view === 'exam' && exam}}">
+  <view class="card">
+    <view class="between">
+      <text class="title-md">终极猎狼局 · 模拟小测</text>
+      <text class="quit-link" bindtap="onQuitExam">退出</text>
+    </view>
+    <view class="exam-progress">第 {{exam.index}} / {{exam.total}} 题 · 已答对 {{exam.correct}} 题</view>
+    <view class="progress-bar"><view class="progress-fill" style="width: {{exam.index * 100 / exam.total}}%;"></view></view>
+    <text class="sub">题目涵盖单词、语法、句型与情景对话，交卷后自动汇总错题与知识点。</text>
+  </view>
+</view>

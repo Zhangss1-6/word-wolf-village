@@ -1,0 +1,31 @@
+.banner { text-align: center; padding: 36rpx 28rpx; }
+.banner.win { background: linear-gradient(180deg, #FFF4D6, #FBE6B8); border-color: #DFB968; }
+.banner.try { background: linear-gradient(180deg, #FFF9EE, #F5E9D4); }
+.banner-icon { font-size: 56rpx; color: #D7A64D; line-height: 1.2; }
+.winner { margin-top: 10rpx; font-size: 26rpx; color: #9C7130; font-weight: 600; }
+.score-row { margin-top: 24rpx; display: flex; align-items: baseline; justify-content: center; gap: 14rpx; }
+.score-num { font-size: 76rpx; font-weight: 800; color: #A87C36; line-height: 1; }
+.score-label { font-size: 24rpx; color: #8C7B67; }
+.stat-grid { display: flex; flex-wrap: wrap; gap: 14rpx; margin-top: 22rpx; }
+.stat { width: calc((100% - 28rpx) / 2); padding: 22rpx; text-align: center; }
+.num { display: block; font-size: 36rpx; font-weight: 800; color: #A87C36; }
+.section { margin-top: 22rpx; }
+.ach-line { margin-top: 10rpx; font-size: 25rpx; color: #9C7130; font-weight: 600; }
+.seat-grid { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 16rpx; }
+.seat {
+  width: calc((100% - 24rpx) / 3); padding: 12rpx 6rpx;
+  display: flex; flex-direction: column; align-items: center;
+  border: 2rpx solid #E8D3A8; border-radius: 18rpx; background: #FFF9ED;
+}
+.seat-dead { opacity: 0.55; }
+.seat-avatar { width: 72rpx; height: 72rpx; border-radius: 50%; border: 2rpx solid #EEDBB5; }
+.seat-no { margin-top: 6rpx; font-size: 21rpx; font-weight: 700; }
+.seat-role { font-size: 19rpx; color: #A87C36; }
+.wrong { margin-top: 16rpx; padding: 18rpx; border-radius: 18rpx; background: #FBF4E4; border: 2rpx dashed #E4CDA0; }
+.wrong-stem { display: block; font-size: 26rpx; font-weight: 600; color: #4A3B2C; }
+.wrong-explain { display: block; margin-top: 8rpx; font-size: 23rpx; color: #6B5A45; }
+.wrong-detail { display: block; margin-top: 6rpx; font-size: 22rpx; color: #8C7B67; }
+.point-list { display: flex; flex-wrap: wrap; gap: 10rpx; margin-top: 14rpx; }
+.point { font-size: 22rpx; color: #9C7130; background: #F7ECD6; border: 2rpx solid #E8D3A8; padding: 6rpx 16rpx; border-radius: 999rpx; }
+.again, .share { margin-top: 22rpx; }
+.share { margin-bottom: 30rpx; }

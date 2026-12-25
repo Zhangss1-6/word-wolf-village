@@ -1,0 +1,97 @@
+<view class="page-wrap" wx:if="{{stats}}">
+  <view class="card profile">
+    <image class="avatar" src="/assets/avatars/face-{{stats.equipped.avatar === 'wolfcub' ? 'wolf' : (stats.equipped.avatar === 'detective' ? 'guard' : 'villager')}}.png" />
+    <view class="profile-body">
+      <view class="between">
+        <text class="title-lg">每日小狼迷</text>
+        <text class="rank-badge">{{rankName}}</text>
+      </view>
+      <text class="sub">{{rankDesc}}</text>
+      <view class="rank-bar"><view class="rank-fill" style="width: {{rankPercent}}%;"></view></view>
+      <text class="sub">下一目标：{{nextRank}}</text>
+    </view>
+  </view>
+
+  <view class="stat-grid">
+    <view class="card stat">
+      <text class="stat-num">{{accuracy}}%</text>
+      <text class="sub">答题正确率</text>
+    </view>
+    <view class="card stat">
+      <text class="stat-num">{{stats.gamesPlayed}}</text>
+      <text class="sub">狼村对局数</text>
+    </view>
+    <view class="card stat">
+      <text class="stat-num">{{stats.gamesWon}}</text>
+      <text class="sub">获胜局数</text>
+    </view>
+    <view class="card stat">
+      <text class="stat-num">{{stats.totalAnswered}}</text>
+      <text class="sub">累计答题</text>
+    </view>
+    <view class="card stat">
+      <text class="stat-num">{{stats.bestStreak}}</text>
+      <text class="sub">最长连对</text>
+    </view>
+    <view class="card stat">
+      <text class="stat-num">{{stats.wrongCount}}</text>
+      <text class="sub">待复盘错题</text>
+    </view>
+  </view>
+
+  <view class="card section">
+    <text class="title-md">掌握的知识点</text>
+    <text class="sub" wx:if="{{stats.masteredPoints.length === 0}}">连续答对同一考点 3 次即可点亮，加油！</text>
+    <view class="point-list">
+      <text class="point" wx:for="{{stats.masteredPoints}}" wx:key="index">✓ {{item}}</text>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="between">
+      <text class="title-md">成就墙</text>
+      <text class="sub">{{stats.achievements.length}} / {{achievements.length}}</text>
+    </view>
+    <view class="ach-list">
+      <view class="ach {{item.unlocked ? 'ach-on' : ''}}" wx:for="{{achievements}}" wx:key="id">
+        <text class="ach-icon">{{item.unlocked ? '★' : '☆'}}</text>
+        <view class="ach-body">
+          <text class="ach-name">{{item.name}}</text>
+          <text class="sub">{{item.desc}}</text>
+        </view>
+        <text class="ach-coin" wx:if="{{item.unlocked}}">+{{item.coin}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card section">
+    <text class="title-md">学习与音效设置</text>
+    <view class="switch-box" bindtap="onToggleStudy">
+      <view>
+        <text class="switch-title">学习模式</text>
+        <text class="sub">答对答错都显示详细考点精讲</text>
+      </view>
+      <view class="toggle {{studyMode ? 'toggle-on' : ''}}"><view class="knob"></view></view>
+    </view>
+    <view class="switch-box" bindtap="onToggleAudio">
+      <view>
+        <text class="switch-title">英语音频朗读</text>
+        <text class="sub">随包内置离线朗读，无网可听</text>
+      </view>
+      <view class="toggle {{audioOn ? 'toggle-on' : ''}}"><view class="knob"></view></view>
+    </view>
+    <view class="diff-label">默认难度</view>
+    <view class="diff-row">
+      <view
+        wx:for="{{difficulties}}"
+        wx:key="id"
+        class="diff {{difficulty === item.id ? 'diff-on' : ''}}"
+        data-level="{{item.id}}"
+        bindtap="onSelectDifficulty"
+      >{{item.name}}</view>
+    </view>
+  </view>
+
+  <button class="btn-ghost share-btn" open-type="share">分享给好友，邀他进狼村从新开局</button>
+  <button class="btn-ghost reset-btn" bindtap="onReset">重置全部学习进度</button>
+</view>

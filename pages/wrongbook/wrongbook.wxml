@@ -1,0 +1,59 @@
+<quiz-modal
+  visible="{{modalVisible}}"
+  question="{{currentQuestion}}"
+  title="复盘夜 · 错题专项"
+  studyMode="{{studyMode}}"
+  bindsubmit="onQuizSubmit"
+  bindclose="onQuizClose"
+/>
+
+<view class="page-wrap">
+  <view class="card intro">
+    <view class="between">
+      <view>
+        <view class="title-lg">错题本</view>
+        <text class="sub">答错的题会自动收进来，答对一次即移出</text>
+      </view>
+      <view class="wrong-count">{{items.length}} 道</view>
+    </view>
+    <button class="btn-primary review-btn" wx:if="{{items.length > 0}}" bindtap="onStartReview">开始复盘夜（最多 10 题）</button>
+  </view>
+
+  <view class="empty-box card" wx:if="{{items.length === 0}}">
+    <view class="empty-icon">✿</view>
+    <view class="title-md">错题本是空的</view>
+    <text class="sub">继续保持！答错的题会自动收集到这里</text>
+  </view>
+
+  <view class="card item" wx:for="{{items}}" wx:key="id">
+    <view class="between" bindtap="onExpand" data-id="{{item.id}}">
+      <view class="item-head">
+        <text class="mod-tag">{{item.moduleName}}</text>
+        <text class="item-topic">{{item.topic}}</text>
+        <text class="times-tag">错 {{item.times}} 次</text>
+      </view>
+      <text class="arrow">{{expandId === item.id ? '收起' : '解析'}}</text>
+    </view>
+    <view class="stem" bindtap="onExpand" data-id="{{item.id}}">{{item.stem}}</view>
+    <view class="item-actions" wx:if="{{expandId === item.id}}">
+      <view class="explain-box">
+        <text class="explain-title">中文解析</text>
+        <text class="explain-text">{{item.explain}}</text>
+        <text class="explain-detail">{{item.detail}}</text>
+      </view>
+      <view class="action-row">
+        <button class="btn-ghost small" wx:if="{{item.hasAudio}}" data-text="{{item.audioText}}" bindtap="onPlayAudio">♪ 听朗读</button>
+        <button class="btn-ghost small" data-id="{{item.id}}" bindtap="onRemove">已掌握，移出</button>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-ghost clear-btn" wx:if="{{items.length > 0}}" bindtap="onClearAll">清空错题本</button>
+
+  <view class="card summary" wx:if="{{summary}}">
+    <view class="title-lg">复盘夜完成！</view>
+    <view class="summary-row">答对 {{summary.correct}} / {{summary.total}} 题 · 星币 +{{summary.coins}}</view>
+    <view class="summary-row" wx:if="{{summary.achievements.length > 0}}">解锁成就：{{summary.achievements}}</view>
+    <button class="btn-primary" bindtap="onAgain">再复盘一轮</button>
+  </view>
+</view>

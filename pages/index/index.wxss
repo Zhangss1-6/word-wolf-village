@@ -1,0 +1,328 @@
+/* 狼村大厅与对局 · 暖米童话村落风格 */
+.hero {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border: 3rpx solid #E8D3A8;
+}
+
+.hero-img { width: 100%; height: 360rpx; display: block; }
+
+.hero-overlay {
+  position: absolute;
+  left: 26rpx;
+  top: 24rpx;
+  right: 26rpx;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 250, 236, 0.92);
+  color: #A87C36;
+  font-size: 20rpx;
+  font-weight: 700;
+  box-shadow: 0 4rpx 10rpx rgba(120, 94, 52, 0.1);
+}
+
+.hero-title {
+  margin-top: 12rpx;
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #5A4018;
+  letter-spacing: 2rpx;
+  text-shadow: 0 2rpx 0 rgba(255, 252, 240, 0.9);
+}
+
+.hero-sub {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #6B573F;
+  text-shadow: 0 1rpx 0 rgba(255, 252, 240, 0.85);
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx 20rpx;
+  background: #FFFBF2;
+}
+
+.hero-chip {
+  font-size: 21rpx;
+  color: #9A6F2E;
+  background: #F7ECD6;
+  border-radius: 999rpx;
+  padding: 8rpx 16rpx;
+  font-weight: 600;
+}
+
+.hero-share, .head-share {
+  margin-left: auto;
+  font-size: 21rpx;
+  font-weight: 700;
+  color: #8B6A32;
+  background: linear-gradient(180deg, #F6DFA8, #E8C57C);
+  border: 2rpx solid #D9A94F;
+  border-radius: 999rpx;
+  padding: 8rpx 18rpx;
+  line-height: 1.3;
+}
+
+.invite-tip {
+  margin-top: 16rpx;
+  padding: 16rpx 22rpx;
+  border-radius: 20rpx;
+  background: #FFF3D8;
+  border: 2rpx solid #E8D3A8;
+  color: #9A6F2E;
+  font-size: 24rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+.section { margin-top: 24rpx; }
+
+.role-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 20rpx;
+}
+
+.role-item {
+  width: calc((100% - 56rpx) / 3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 8rpx;
+  border: 2rpx solid #E8D3A8;
+  border-radius: 22rpx;
+  background: #FFF9ED;
+  animation: breathe 4.2s ease-in-out infinite;
+}
+
+.role-on {
+  border-color: #D7A64D;
+  background: #FFF0CE;
+  box-shadow: 0 6rpx 18rpx rgba(205, 159, 78, 0.2);
+}
+
+.role-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  border: 2rpx solid #EEDBB5;
+}
+
+.role-name { margin-top: 8rpx; font-size: 26rpx; font-weight: 700; color: #4A3B2C; }
+.role-en { font-size: 18rpx; color: #9A8A76; }
+
+.role-detail {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background: #FBF4E4;
+  border-radius: 18rpx;
+  border: 2rpx dashed #E4CDA0;
+}
+
+.role-detail-title { font-size: 26rpx; font-weight: 700; color: #9C7130; }
+.role-line { margin-top: 8rpx; font-size: 24rpx; color: #4A3B2C; }
+.role-rule { margin-top: 6rpx; font-size: 22rpx; color: #8C7B67; }
+
+.mode-tabs { display: flex; gap: 12rpx; margin-top: 18rpx; }
+.mode-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  color: #8C7B67;
+  background: #FBF4E4;
+  border-radius: 18rpx;
+  font-weight: 600;
+  border: 2rpx solid #EEDFC0;
+}
+.tab-on { background: linear-gradient(180deg, #F2D38C, #E2B45D); color: #5A4018; border-color: #D9A94F; }
+
+.unit-list { margin-top: 20rpx; }
+.unit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 20rpx;
+  border: 2rpx solid #E8D3A8;
+  border-radius: 18rpx;
+  margin-bottom: 12rpx;
+  background: #FFF9ED;
+}
+.unit-on { border-color: #D7A64D; background: #FFF3D8; }
+.unit-lock { opacity: 0.55; }
+.unit-left { display: flex; flex-direction: column; }
+.unit-name { font-size: 26rpx; font-weight: 700; }
+.unit-desc { font-size: 21rpx; color: #8C7B67; margin-top: 4rpx; }
+.unit-status { font-size: 21rpx; color: #A87C36; flex-shrink: 0; margin-left: 12rpx; }
+
+.mode-note {
+  margin-top: 18rpx;
+  padding: 16rpx 20rpx;
+  background: #FFF3D8;
+  border-radius: 16rpx;
+  font-size: 23rpx;
+  color: #966E33;
+}
+
+.diff-row { display: flex; gap: 12rpx; }
+.diff-item {
+  flex: 1;
+  padding: 16rpx 10rpx;
+  border: 2rpx solid #E8D3A8;
+  border-radius: 18rpx;
+  display: flex;
+  flex-direction: column;
+  background: #FFF9ED;
+}
+.diff-on { border-color: #D7A64D; background: #FFF3D8; }
+.diff-name { font-size: 26rpx; font-weight: 700; color: #4A3B2C; }
+.diff-desc { font-size: 18rpx; color: #8C7B67; margin-top: 4rpx; line-height: 1.35; }
+
+.switch-row { margin-top: 22rpx; }
+.switch-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-top: 2rpx solid #EFE4CE;
+}
+.switch-title { display: block; font-size: 26rpx; font-weight: 600; }
+.switch-desc { display: block; font-size: 21rpx; color: #9A8A76; }
+.toggle { width: 76rpx; height: 44rpx; border-radius: 999rpx; background: #E4D8BE; padding: 4rpx; flex-shrink: 0; }
+.toggle-on { background: #D7A64D; }
+.knob { width: 36rpx; height: 36rpx; border-radius: 50%; background: #FFFDF7; transition: transform 0.2s; }
+.toggle-on .knob { transform: translateX(32rpx); }
+.start-btn { margin-top: 26rpx; font-size: 30rpx; }
+
+/* ==================== 对局 ==================== */
+.game-page { min-height: 100vh; padding-bottom: 48rpx; transition: background 0.8s ease; }
+.night-theme { background: #3D4B64; color: #F0EBE0; }
+.day-theme { background: #F5F1E8; color: #4A3B2C; }
+
+.game-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 26rpx;
+  background: rgba(255, 251, 242, 0.92);
+}
+.night-theme .game-head { background: #344157; color: #F2ECDD; }
+.game-day { font-size: 34rpx; font-weight: 800; margin-right: 16rpx; }
+.game-phase { font-size: 24rpx; opacity: 0.85; }
+.head-right { display: flex; align-items: center; gap: 12rpx; }
+.head-score { font-size: 20rpx; opacity: 0.85; }
+.quit-link {
+  font-size: 22rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid currentColor;
+  opacity: 0.8;
+}
+
+.scene-banner { width: 100%; height: 240rpx; display: block; animation: fadeIn 0.8s ease; }
+
+.game-body { padding: 22rpx 26rpx 0; animation: fadeIn 0.5s ease; }
+.moon-wrap { display: flex; justify-content: center; margin-bottom: 14rpx; }
+.moon {
+  width: 62rpx; height: 62rpx; border-radius: 50%;
+  background: #F8E7B4;
+  box-shadow: 0 0 34rpx rgba(248, 231, 180, 0.55);
+  animation: moonfloat 4s ease-in-out infinite;
+}
+@keyframes moonfloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+.night-card {
+  background: #4A5973;
+  border: 2rpx solid #667693;
+  border-radius: 30rpx;
+  padding: 28rpx;
+  box-shadow: 0 12rpx 30rpx rgba(28, 38, 56, 0.18);
+}
+.night-kicker { font-size: 23rpx; color: #D7E2F2; font-weight: 700; }
+.night-role { font-size: 22rpx; color: #F2D69B; }
+.night-title { margin-top: 18rpx; font-size: 38rpx; font-weight: 800; }
+.night-desc { margin-top: 10rpx; font-size: 25rpx; color: #DDE5F0; line-height: 1.5; }
+.night-wait {
+  margin-top: 22rpx; padding: 18rpx; border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.08); font-size: 24rpx; color: #EDEAE1;
+}
+.skill-result { margin: 22rpx 0; padding: 18rpx 20rpx; border-radius: 16rpx; font-size: 26rpx; font-weight: 700; }
+.skill-ok { background: #6FA286; color: #F1FAF3; }
+.skill-fail { background: #B5796A; color: #FDF2EC; }
+.target-title { margin: 22rpx 0 14rpx; font-size: 27rpx; font-weight: 700; color: #F5DEA8; }
+
+.seat-grid { display: flex; flex-wrap: wrap; gap: 12rpx; margin: 18rpx 0 22rpx; }
+.seat-grid.compact { opacity: 0.85; }
+.seat {
+  width: calc((100% - 48rpx) / 3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14rpx 6rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid #E8D3A8;
+  background: #FFFBF2;
+  position: relative;
+  box-shadow: 0 4rpx 12rpx rgba(140, 112, 66, 0.06);
+}
+.night-theme .seat { border-color: #667693; background: #4A5973; color: #F0EBE0; }
+.seat-dead { opacity: 0.42; }
+.seat-picked, .seat-suspect {
+  border-color: #E29176 !important;
+  background: #FCEEE7 !important;
+  color: #4A3B2C !important;
+}
+.seat-avatar {
+  width: 72rpx; height: 72rpx; border-radius: 50%;
+  border: 2rpx solid #EEDBB5;
+  animation: breathe 4.5s ease-in-out infinite;
+}
+.seat-no { margin-top: 6rpx; font-size: 22rpx; font-weight: 700; }
+.seat-name { font-size: 20rpx; opacity: 0.8; }
+.seat-state, .seat-badge {
+  position: absolute; top: 8rpx; right: 8rpx;
+  font-size: 17rpx; padding: 2rpx 8rpx; border-radius: 999rpx;
+  background: #9A8A76; color: #FFFFFF;
+}
+.seat-badge { background: #E29176; }
+
+.day-result { border-color: #E8D3A8; background: #FFFBF2; }
+.day-kicker { font-size: 22rpx; color: #A87C36; font-weight: 700; }
+.day-text { display: block; margin-top: 8rpx; font-size: 28rpx; font-weight: 600; }
+.speech-list { margin-top: 18rpx; }
+.speech {
+  padding: 18rpx 20rpx; border-radius: 18rpx;
+  background: #FBF4E4; border: 2rpx solid #EFE1C4; margin-bottom: 12rpx;
+}
+.speech-me { background: #FFF3D8; border-color: #E8CBA0; }
+.speech-head { display: flex; justify-content: space-between; }
+.speech-who { font-size: 24rpx; font-weight: 700; color: #9C7130; }
+.speech-tag { font-size: 19rpx; color: #9A8A76; }
+.speech-en { display: block; margin-top: 8rpx; font-size: 27rpx; color: #4A3B2C; font-weight: 600; }
+.speech-cn { display: block; margin-top: 4rpx; font-size: 21rpx; color: #8C7B67; }
+.tpl-list { margin: 16rpx 0 22rpx; }
+.tpl {
+  padding: 14rpx 18rpx; border: 2rpx solid #E8D3A8; border-radius: 16rpx;
+  font-size: 24rpx; margin-bottom: 10rpx; color: #6B5A45; background: #FFF9ED;
+}
+.tpl-on { border-color: #D7A64D; background: #FFF3D8; font-weight: 700; color: #9C7130; }
+.tally-row { padding: 10rpx 0; font-size: 26rpx; border-bottom: 2rpx solid #EFE4CE; margin-bottom: 8rpx; }
+.log-box { padding: 20rpx 26rpx; font-size: 22rpx; }
+.log-toggle { opacity: 0.75; text-decoration: underline; }
+.log-list { margin-top: 14rpx; padding: 18rpx; border-radius: 16rpx; background: rgba(215, 166, 77, 0.1); }
+.log-item { line-height: 1.6; margin-bottom: 8rpx; }
+.exam-progress { margin-top: 20rpx; font-size: 28rpx; font-weight: 700; color: #A87C36; }
+.progress-bar { height: 16rpx; border-radius: 999rpx; background: #F7ECD6; margin: 14rpx 0 18rpx; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #F2D38C, #D7A64D); }

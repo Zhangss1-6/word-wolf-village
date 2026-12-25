@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/review/review",
+    "pages/wrongbook/wrongbook",
+    "pages/rewards/rewards",
+    "pages/mine/mine",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarTitleText": "单词狼村｜小升初英语闯关",
+    "navigationBarBackgroundColor": "#F5F1E8",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F1E8",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#9A8D7B",
+    "selectedColor": "#C89640",
+    "backgroundColor": "#FFFBF2",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "狼村闯关",
+        "iconPath": "/assets/icons/tab-game.png",
+        "selectedIconPath": "/assets/icons/tab-game-active.png"
+      },
+      {
+        "pagePath": "pages/review/review",
+        "text": "复习专区",
+        "iconPath": "/assets/icons/tab-review.png",
+        "selectedIconPath": "/assets/icons/tab-review-active.png"
+      },
+      {
+        "pagePath": "pages/wrongbook/wrongbook",
+        "text": "错题本",
+        "iconPath": "/assets/icons/tab-wrong.png",
+        "selectedIconPath": "/assets/icons/tab-wrong-active.png"
+      },
+      {
+        "pagePath": "pages/rewards/rewards",
+        "text": "奖励中心",
+        "iconPath": "/assets/icons/tab-rewards.png",
+        "selectedIconPath": "/assets/icons/tab-rewards-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "/assets/icons/tab-mine.png",
+        "selectedIconPath": "/assets/icons/tab-mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

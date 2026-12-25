@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "复习专区",
+  "usingComponents": {
+    "quiz-modal": "/components/quiz-modal/quiz-modal"
+  }
+}

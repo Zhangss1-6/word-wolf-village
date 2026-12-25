@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "狼村闯关",
+  "usingComponents": {
+    "quiz-modal": "/components/quiz-modal/quiz-modal"
+  }
+}
